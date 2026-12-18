@@ -63,12 +63,11 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Configurar Android SDK, NDK y CMake
-        uses: android-actions/setup-android@v3
-
       - name: Instalar NDK 26.1.10909125 y CMake 3.22.1
         run: |
-          yes | sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;26.1.10909125" "cmake;3.22.1"
+          SDK_MGR="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDK_MGR" --licenses >/dev/null 2>&1 || true
+          yes | "$SDK_MGR" "platforms;android-35" "build-tools;35.0.0" "ndk;26.1.10909125" "cmake;3.22.1"
 
       - name: Configurar cache Gradle
         uses: gradle/actions/setup-gradle@v4
