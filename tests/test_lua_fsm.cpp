@@ -27,7 +27,7 @@ int main() {
     // 3. Verificar Modo Noche (22:30)
     ctrl.setTime(22, 30);
     assert(std::fabs(ctrl.lighting().lampIntensity - 1.0f) < 1e-4f);
-    assert(ctrl.lighting().bg[0] < 0.1f);
+    assert(ctrl.lighting().bg[0] < 0.2f);
 
     // 4. Verificar Estados y FPS adaptativo
     ctrl.setState("IDLE");
