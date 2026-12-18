@@ -8,21 +8,35 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Barra superior de estado (Backend + Modo Dia/Noche) -->
-    <TextView
-        android:id="@+id/tvStatusBadge"
+    <!-- Barra superior de estado (Logo + Backend + Modo Dia/Noche) -->
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="top|center_horizontal"
         android:layout_marginTop="42dp"
         android:background="@drawable/bg_status_pill"
         android:elevation="4dp"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="7dp"
-        android:text="Cargando LiteRT-LM..."
-        android:textColor="#FFFFFF"
-        android:textSize="12sp"
-        android:textStyle="bold" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginEnd="8dp"
+            android:contentDescription="Logo Zelo"
+            android:src="@drawable/ic_zelo_logo" />
+
+        <TextView
+            android:id="@+id/tvStatusBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cargando LiteRT-LM..."
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <!-- Panel de conversacion + Push-to-Talk elevado sobre la barra de navegacion -->
     <LinearLayout
