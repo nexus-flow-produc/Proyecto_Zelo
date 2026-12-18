@@ -26,4 +26,5 @@ local.properties
 __pycache__/
 *.pyc
 *.blend1
+assets_src/*.png
 /tmp/
