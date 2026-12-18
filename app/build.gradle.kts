@@ -26,10 +26,27 @@ android {
         }
     }
 
+    signingConfigs {
+        create("release") {
+            val ksPath = System.getenv("ZELO_KEYSTORE_PATH") ?: "${rootDir}/release.keystore"
+            val ksFile = file(ksPath)
+            if (ksFile.exists() && System.getenv("ZELO_KEYSTORE_PASSWORD") != null) {
+                storeFile = ksFile
+                storePassword = System.getenv("ZELO_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ZELO_KEY_ALIAS")
+                keyPassword = System.getenv("ZELO_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            val releaseSigning = signingConfigs.getByName("release")
+            if (releaseSigning.storeFile != null) {
+                signingConfig = releaseSigning
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
