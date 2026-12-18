@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Proyecto Zelo Banner" width="100%" />
+  <img src="assets/banner.jpeg" alt="Proyecto Zelo Banner" width="100%" />
 </p>
 
 <p align="center">
