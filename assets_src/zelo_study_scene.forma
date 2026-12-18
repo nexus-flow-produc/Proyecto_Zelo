@@ -1,0 +1,313 @@
+# Proyecto Zelo - Cuarto Completo Low Poly de Estudio (Z-up, metros)
+# Pivotes anatomicos de referencia (espacio glTF Y-up: x, z_up, -y_forma):
+#   hip_pivot       = (0.00, 0.35, 0.52)
+#   neck_pivot      = (0.00, 0.33, 1.12)
+#   shoulder_l      = (-0.19, 0.33, 1.04)
+#   shoulder_r      = (0.19, 0.33, 1.04)
+
+# ==============================================================================
+# 1. CUARTO COMPLETO (PISO, PAREDES EN ESQUINA, VENTANA, LIBRERO, PLANTA)
+# ==============================================================================
+
+# Piso de madera del cuarto (2.8m x 2.6m)
+room_floor = box(2.80, 2.60, 0.08)
+  | align_z0(-0.08)
+  | move(0.0, 0.15, 0.0)
+  | mat("room_floor", color=(0.45, 0.33, 0.24), roughness=0.85)
+  | flat()
+  | group("scene/room")
+
+# Pared trasera (y = +1.41) y pared izquierda (x = -1.36) para vista abierta desde la derecha
+_wall_back = box(2.80, 0.08, 2.15) | align_z0(0.0) | move(0.0, 1.41, 0.0)
+_wall_left = box(0.08, 2.52, 2.15) | align_z0(0.0) | move(-1.36, 0.11, 0.0)
+_baseboard_b = box(2.72, 0.03, 0.10) | align_z0(0.0) | move(0.04, 1.36, 0.0)
+_baseboard_l = box(0.03, 2.50, 0.10) | align_z0(0.0) | move(-1.31, 0.11, 0.0)
+
+room_walls = _wall_back
+  | add(_wall_left)
+  | mat("room_wall", color=(0.82, 0.80, 0.75), roughness=0.92)
+  | flat()
+  | group("scene/room")
+
+room_trim = _baseboard_b
+  | add(_baseboard_l)
+  | mat("room_trim", color=(0.92, 0.90, 0.86), roughness=0.8)
+  | flat()
+  | group("scene/room")
+
+# Ventana en pared izquierda
+_win_frame_top = box(0.05, 0.92, 0.05) | move(-1.31, 0.05, 1.68)
+_win_frame_bot = box(0.05, 0.92, 0.05) | move(-1.31, 0.05, 0.88)
+_win_frame_l   = box(0.05, 0.05, 0.75) | move(-1.31, -0.385, 1.28)
+_win_frame_r   = box(0.05, 0.05, 0.75) | move(-1.31,  0.485, 1.28)
+
+window_frame = _win_frame_top
+  | add(_win_frame_bot)
+  | add(_win_frame_l)
+  | add(_win_frame_r)
+  | mat("window_frame", color=(0.94, 0.93, 0.90), roughness=0.6)
+  | flat()
+  | group("scene/room")
+
+window_glass = box(0.02, 0.82, 0.75)
+  | move(-1.315, 0.05, 1.28)
+  | mat("window_glass", color=(0.58, 0.76, 0.92), emissive=(0.22, 0.30, 0.45), roughness=0.2)
+  | flat()
+  | group("scene/room")
+
+# Cuadro / poster decorativo en la pared trasera
+_poster_frame = box(0.56, 0.03, 0.70) | move(0.0, 1.36, 1.48)
+_poster_art   = box(0.46, 0.02, 0.60) | move(0.0, 1.345, 1.48)
+
+poster_frame = _poster_frame
+  | mat("poster_frame", color=(0.25, 0.22, 0.20), roughness=0.7)
+  | flat()
+  | group("scene/room")
+
+poster_art = _poster_art
+  | mat("poster_art", color=(0.28, 0.56, 0.52), roughness=0.8)
+  | flat()
+  | group("scene/room")
+
+# Librero en la esquina trasera izquierda
+_shelf_side_l = box(0.04, 0.36, 1.42) | align_z0(0.0) | move(-1.26, 1.15, 0.0)
+_shelf_side_r = box(0.04, 0.36, 1.42) | align_z0(0.0) | move(-0.62, 1.15, 0.0)
+_shelf_top    = box(0.68, 0.36, 0.04) | move(-0.94, 1.15, 1.40)
+_shelf_mid1   = box(0.60, 0.34, 0.035) | move(-0.94, 1.15, 0.95)
+_shelf_mid2   = box(0.60, 0.34, 0.035) | move(-0.94, 1.15, 0.50)
+_shelf_bot    = box(0.60, 0.34, 0.04) | move(-0.94, 1.15, 0.04)
+
+bookshelf = _shelf_side_l
+  | add(_shelf_side_r)
+  | add(_shelf_top)
+  | add(_shelf_mid1)
+  | add(_shelf_mid2)
+  | add(_shelf_bot)
+  | mat("bookshelf_wood", color=(0.50, 0.33, 0.20), roughness=0.75)
+  | flat()
+  | group("scene/room")
+
+# Libros decorativos en el librero
+_bk1 = box(0.06, 0.20, 0.24) | move(-1.16, 1.15, 1.09)
+_bk2 = box(0.05, 0.20, 0.21) | move(-1.10, 1.15, 1.075)
+_bk3 = box(0.06, 0.20, 0.23) | move(-1.04, 1.15, 1.085)
+_bk4 = box(0.07, 0.20, 0.24) | move(-0.82, 1.15, 0.64)
+_bk5 = box(0.06, 0.20, 0.20) | move(-0.75, 1.15, 0.62)
+
+shelf_books_a = _bk1
+  | add(_bk4)
+  | mat("books_red", color=(0.82, 0.34, 0.28), roughness=0.8)
+  | flat()
+  | group("scene/room")
+
+shelf_books_b = _bk2
+  | add(_bk3)
+  | add(_bk5)
+  | mat("books_blue", color=(0.24, 0.45, 0.68), roughness=0.8)
+  | flat()
+  | group("scene/room")
+
+# Maceta con planta low-poly en la esquina trasera derecha
+_pot = cone(0.11, 0.15, 0.22, segs=8) | align_z0(0.0) | move(1.05, 1.12, 0.0)
+_leaf1 = box(0.06, 0.06, 0.28) | rot(22, 15, 0) | move(1.02, 1.10, 0.32)
+_leaf2 = box(0.06, 0.06, 0.30) | rot(-20, -18, 25) | move(1.09, 1.14, 0.33)
+_leaf3 = box(0.06, 0.06, 0.26) | rot(15, -24, -20) | move(1.06, 1.07, 0.31)
+
+plant_pot = _pot
+  | mat("terracotta", color=(0.76, 0.42, 0.28), roughness=0.85)
+  | flat()
+  | group("scene/room")
+
+plant_leaves = _leaf1
+  | add(_leaf2)
+  | add(_leaf3)
+  | mat("plant_green", color=(0.28, 0.62, 0.34), roughness=0.75)
+  | flat()
+  | group("scene/room")
+
+# Alfombra central bajo el escritorio
+floor_rug = box(1.85, 1.55, 0.016)
+  | align_z0(0.0)
+  | move(0.0, 0.05, 0.0)
+  | mat("rug", color=(0.25, 0.29, 0.38), roughness=0.95)
+  | flat()
+  | group("scene/floor")
+
+# ==============================================================================
+# 2. ESCRITORIO, SILLA, LIBRO, TAZA Y LAMPARA
+# ==============================================================================
+
+_desk_top = box(1.20, 0.62, 0.05) | move(0, -0.25, 0.72)
+_leg_fl = box(0.05, 0.05, 0.70) | move(-0.54, -0.50, 0.35)
+_leg_fr = box(0.05, 0.05, 0.70) | move( 0.54, -0.50, 0.35)
+_leg_bl = box(0.05, 0.05, 0.70) | move(-0.54,  0.00, 0.35)
+_leg_br = box(0.05, 0.05, 0.70) | move( 0.54,  0.00, 0.35)
+
+desk = _desk_top
+  | add(_leg_fl)
+  | add(_leg_fr)
+  | add(_leg_bl)
+  | add(_leg_br)
+  | mat("wood_desk", color=(0.55, 0.36, 0.22), roughness=0.75)
+  | flat()
+  | group("scene/desk")
+
+_seat = box(0.44, 0.42, 0.05) | move(0, 0.38, 0.46)
+_backrest = box(0.42, 0.05, 0.44) | rot(-8, 0, 0) | move(0, 0.58, 0.72)
+_c_leg_fl = box(0.04, 0.04, 0.45) | move(-0.18, 0.20, 0.225)
+_c_leg_fr = box(0.04, 0.04, 0.45) | move( 0.18, 0.20, 0.225)
+_c_leg_bl = box(0.04, 0.04, 0.45) | move(-0.18, 0.55, 0.225)
+_c_leg_br = box(0.04, 0.04, 0.45) | move( 0.18, 0.55, 0.225)
+
+chair = _seat
+  | add(_backrest)
+  | add(_c_leg_fl)
+  | add(_c_leg_fr)
+  | add(_c_leg_bl)
+  | add(_c_leg_br)
+  | mat("chair_frame", color=(0.22, 0.24, 0.29), roughness=0.65)
+  | flat()
+  | group("scene/chair")
+
+_book_cover = box(0.32, 0.22, 0.015) | move(0.0, -0.14, 0.753)
+_page_l = box(0.145, 0.20, 0.018) | rot(0, -6, 0) | move(-0.075, -0.14, 0.768)
+_page_r = box(0.145, 0.20, 0.018) | rot(0,  6, 0) | move( 0.075, -0.14, 0.768)
+
+book_cover = _book_cover
+  | mat("book_cover", color=(0.18, 0.38, 0.58), roughness=0.7)
+  | flat()
+  | group("scene/props")
+
+book_pages = _page_l
+  | add(_page_r)
+  | mat("book_pages", color=(0.94, 0.91, 0.84), roughness=0.9)
+  | flat()
+  | group("scene/props")
+
+_mug_body = pipe(0.042, 0.035, 0.085) | move(0.36, -0.22, 0.788)
+_mug_base = cyl(0.042, 0.010, segs=10) | move(0.36, -0.22, 0.750)
+mug = _mug_body
+  | add(_mug_base)
+  | mat("mug", color=(0.86, 0.35, 0.28), roughness=0.45)
+  | flat()
+  | group("scene/props")
+
+_lamp_base = cyl(0.075, 0.02, segs=8) | move(-0.42, -0.28, 0.755)
+_lamp_arm1 = cyl(0.012, 0.24, segs=6) | rot(15, 0, 0) | move(-0.42, -0.31, 0.87)
+_lamp_arm2 = cyl(0.012, 0.20, segs=6) | rot(-45, 0, 0) | move(-0.42, -0.27, 1.03)
+_lamp_shade = cone(0.035, 0.085, 0.10) | rot(135, 0, 0) | move(-0.42, -0.18, 1.07)
+
+desk_lamp = _lamp_base
+  | add(_lamp_arm1)
+  | add(_lamp_arm2)
+  | add(_lamp_shade)
+  | mat("lamp_metal", color=(0.25, 0.27, 0.30), metallic=0.5, roughness=0.4)
+  | flat()
+  | group("scene/lamp")
+
+lamp_bulb = sphere(0.032)
+  | move(-0.42, -0.17, 1.04)
+  | mat("lamp_bulb", color=(1.0, 0.90, 0.65), emissive=(1.0, 0.82, 0.45), roughness=0.2)
+  | flat()
+  | group("scene/lamp_bulb")
+
+# ==============================================================================
+# 3. PERSONAJE LOW POLY SENTADO ESTUDIANDO
+# ==============================================================================
+
+_pelvis = box(0.26, 0.20, 0.12) | move(0.0, 0.35, 0.54)
+_thigh_l = box(0.10, 0.32, 0.10) | move(-0.08, 0.16, 0.52)
+_thigh_r = box(0.10, 0.32, 0.10) | move( 0.08, 0.16, 0.52)
+_shin_l = box(0.085, 0.09, 0.38) | move(-0.08, 0.04, 0.29)
+_shin_r = box(0.085, 0.09, 0.38) | move( 0.08, 0.04, 0.29)
+_shoe_l = box(0.095, 0.16, 0.06) | move(-0.08, 0.01, 0.07)
+_shoe_r = box(0.095, 0.16, 0.06) | move( 0.08, 0.01, 0.07)
+
+legs = _pelvis
+  | add(_thigh_l)
+  | add(_thigh_r)
+  | add(_shin_l)
+  | add(_shin_r)
+  | mat("pants", color=(0.18, 0.22, 0.34), roughness=0.85)
+  | flat()
+  | group("character/legs")
+
+shoes = _shoe_l
+  | add(_shoe_r)
+  | mat("shoes", color=(0.90, 0.90, 0.92), roughness=0.6)
+  | flat()
+  | group("character/legs")
+
+_chest = box(0.28, 0.18, 0.36) | rot(-10, 0, 0) | move(0.0, 0.34, 0.78)
+_collar = cyl(0.065, 0.06, segs=8) | move(0.0, 0.33, 0.98)
+
+torso = _chest
+  | add(_collar)
+  | mat("hoodie", color=(0.28, 0.56, 0.52), roughness=0.8)
+  | flat()
+  | group("character/torso")
+
+_neck = cyl(0.045, 0.08, segs=8) | move(0.0, 0.33, 1.04)
+_head_box = box(0.20, 0.20, 0.21) | bevel("all", 0.025, segs=1) | move(0.0, 0.31, 1.18)
+
+head_skin = _neck
+  | add(_head_box)
+  | mat("skin", color=(0.92, 0.74, 0.62), roughness=0.75)
+  | flat()
+  | group("character/head")
+
+_hair_top = box(0.22, 0.22, 0.07) | move(0.0, 0.315, 1.28)
+_hair_back = box(0.215, 0.06, 0.16) | move(0.0, 0.395, 1.20)
+_hair_bangs = box(0.18, 0.05, 0.05) | rot(15, 0, 0) | move(0.0, 0.21, 1.255)
+
+head_hair = _hair_top
+  | add(_hair_back)
+  | add(_hair_bangs)
+  | mat("hair", color=(0.16, 0.14, 0.16), roughness=0.85)
+  | flat()
+  | group("character/head")
+
+_eye_l = box(0.026, 0.015, 0.028) | move(-0.048, 0.208, 1.185)
+_eye_r = box(0.026, 0.015, 0.028) | move( 0.048, 0.208, 1.185)
+
+head_eyes = _eye_l
+  | add(_eye_r)
+  | mat("eyes", color=(0.10, 0.10, 0.12), roughness=0.3)
+  | flat()
+  | group("character/head")
+
+_u_arm_l = box(0.075, 0.08, 0.22) | rot(-25, 0, 8) | move(-0.19, 0.25, 0.90)
+_f_arm_l = box(0.068, 0.22, 0.068) | rot(8, 0, -18) | move(-0.16, 0.08, 0.79)
+_hand_l  = box(0.055, 0.07, 0.045) | move(-0.12, -0.05, 0.77)
+
+arm_l_sleeve = _u_arm_l
+  | add(_f_arm_l)
+  | mat("hoodie", color=(0.28, 0.56, 0.52), roughness=0.8)
+  | flat()
+  | group("character/arm_l")
+
+arm_l_hand = _hand_l
+  | mat("skin", color=(0.92, 0.74, 0.62), roughness=0.75)
+  | flat()
+  | group("character/arm_l")
+
+_u_arm_r = box(0.075, 0.08, 0.22) | rot(-28, 0, -8) | move(0.19, 0.25, 0.90)
+_f_arm_r = box(0.068, 0.22, 0.068) | rot(8, 0, 18) | move(0.16, 0.08, 0.79)
+_hand_r  = box(0.055, 0.07, 0.045) | move(0.11, -0.06, 0.775)
+_pencil  = cyl(0.006, 0.13, segs=6) | rot(55, 15, 0) | move(0.09, -0.10, 0.79)
+
+arm_r_sleeve = _u_arm_r
+  | add(_f_arm_r)
+  | mat("hoodie", color=(0.28, 0.56, 0.52), roughness=0.8)
+  | flat()
+  | group("character/arm_r")
+
+arm_r_hand = _hand_r
+  | mat("skin", color=(0.92, 0.74, 0.62), roughness=0.75)
+  | flat()
+  | group("character/arm_r")
+
+arm_r_pencil = _pencil
+  | mat("pencil", color=(0.95, 0.75, 0.20), roughness=0.6)
+  | flat()
+  | group("character/arm_r")

@@ -1,0 +1,85 @@
+name: CI - Sanidad y Compilacion
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  sanity-and-lua-tests:
+    name: Sanidad de archivos y pruebas C++/Lua 5.4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar archivos esenciales y formato GLB/XML
+        run: |
+          python3 - <<'EOF'
+          import glob, struct, xml.etree.ElementTree as ET, os
+
+          required = [
+              "LICENSE",
+              "README.md",
+              "app/src/main/assets/scripts/zelo_fsm.lua",
+              "app/src/main/cpp/CMakeLists.txt",
+              "app/src/main/AndroidManifest.xml",
+          ]
+          for r in required:
+              assert os.path.isfile(r), f"Falta archivo requerido: {r}"
+
+          glbs = glob.glob("app/src/main/assets/models/*.glb")
+          assert glbs, "No se encontraron archivos .glb en assets/models/"
+          for g in glbs:
+              with open(g, "rb") as f:
+                  magic, ver, length = struct.unpack("<III", f.read(12))
+              assert magic == 0x46546C67 and ver == 2, f"GLB invalido: {g}"
+              print(f"GLB OK: {g} ({length} bytes)")
+
+          for xml_path in glob.glob("app/src/main/**/*.xml", recursive=True):
+              ET.parse(xml_path)
+          print("XML OK")
+          EOF
+
+      - name: Compilar y ejecutar pruebas C++ / Lua 5.4
+        run: |
+          gcc -O2 -DLUA_USE_POSIX -c app/src/main/cpp/third_party/lua/*.c
+          g++ -std=c++20 -O2 -Wall -Wextra -Iapp/src/main/cpp/third_party/lua \
+            tests/test_lua_fsm.cpp app/src/main/cpp/lua/LuaStateController.cpp *.o \
+            -lm -ldl -o /tmp/test_lua_fsm
+          rm -f *.o
+          /tmp/test_lua_fsm
+
+  android-build:
+    name: Pruebas JUnit y Compilacion APK Debug
+    runs-on: ubuntu-latest
+    needs: sanity-and-lua-tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Configurar Android SDK, NDK y CMake
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar NDK 26.1.10909125 y CMake 3.22.1
+        run: |
+          yes | sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;26.1.10909125" "cmake;3.22.1"
+
+      - name: Configurar cache Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ejecutar pruebas unitarias y compilar APK Debug
+        run: |
+          chmod +x ./gradlew
+          ./gradlew testDebugUnitTest assembleDebug
+
+      - name: Subir APK Debug como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk

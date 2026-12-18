@@ -1,0 +1,29 @@
+# Gradle & Android
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks
+.github/keystore.yml
+
+# NDK / CMake / C++
+.cxx/
+*.o
+*.so
+!app/src/main/jniLibs/**/*.so
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+*~
+
+# Python / Blender / Scratch
+__pycache__/
+*.pyc
+*.blend1
+/tmp/
